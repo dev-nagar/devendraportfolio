@@ -1,94 +1,68 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const projects = [
+    {
+      title: "Marketplace App",
+      description:
+        "A full-stack marketplace using Next.js, Node.js, and MongoDB. Includes user authentication, product listings, and payments.",
+      tech: ["Next.js", "Node.js", "MongoDB", "Redux-Saga"],
+      link: "https://your-marketplace.vercel.app",
+    },
+    {
+      title: "Admin Panel (Laravel + React Native)",
+      description:
+        "Built an admin panel in Laravel 11 with React Native mobile app integration for real-time property management.",
+      tech: ["Laravel", "React Native", "MySQL"],
+      link: "#",
+    },
+    {
+      title: "YouTube Live Overlay System",
+      description:
+        "Created a dynamic news ticker system using PHP Laravel & MySQL for live YouTube streams with real-time updates.",
+      tech: ["Laravel", "MySQL", "Bootstrap"],
+      link: "#",
+    },
+  ];
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+  return (
+    <div>
+      {/* Header */}
+      <header className="header">
+        <div className="container">
+          <h1>Devendra Nagar</h1>
+          <p>Full-Stack Developer | Next.js | Laravel | React Native</p>
+        </div>
+      </header>
+
+      {/* Projects */}
+      <main className="container">
+        <h2 className="section-title">My Projects</h2>
+        <div className="projects">
+          {projects.map((project, index) => (
+            <div key={index} className="project-card">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="tags">
+                {project.tech.map((t, i) => (
+                  <span key={i} className="tag">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noopener noreferrer">
+                  View Project →
+                </a>
+              )}
+            </div>
+          ))}
         </div>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="footer">
+        <p>© {new Date().getFullYear()} Devendra Nagar. All rights reserved.</p>
       </footer>
     </div>
   );
